@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: useless-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./useless.db
+      - key: FRONTEND_URL
+        value: https://use-less.vercel.app
+
+  - type: web
+    name: useless-chat
+    runtime: node
+    rootDir: chat-server
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: PORT
+        value: 3001

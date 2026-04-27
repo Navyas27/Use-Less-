@@ -6,13 +6,13 @@ const jwt = require("jsonwebtoken");
 const cors = require("cors");
 
 const app = express();
-app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173" }));
+app.use(cors({ origin: true }));
 app.get("/health", (_, res) => res.json({ status: "ok", service: "Use(Less) Chat" }));
 
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: true,
     methods: ["GET", "POST"],
   },
 });
