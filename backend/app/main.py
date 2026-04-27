@@ -8,6 +8,7 @@ from .models import User, Product, Rental, WalletTransaction, Chat, Message, Rev
 from .routers import auth, users, products, rentals, wallet, chats, reviews
 from .config import settings
 
+# Create tables at import time — works in both local and Vercel serverless
 Base.metadata.create_all(bind=engine)
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 
@@ -22,7 +23,9 @@ app.add_middleware(
 )
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
 
-app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
+# Only mount /uploads if directory exists (gracefully skips on Vercel cold start)
+if os.path.isdir(settings.UPLOAD_DIR):
+    app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
 
 app.include_router(auth.router)
 app.include_router(users.router)
@@ -38,8 +41,8 @@ def health():
     return {"status": "ok", "service": "Use(Less) API"}
 
 
-@app.on_event("startup")
-def seed_database():
+# Seed at import time so it fires on every Vercel cold start
+def _seed():
     from .utils.seed import seed
     from .database import SessionLocal
     db = SessionLocal()
@@ -47,3 +50,5 @@ def seed_database():
         seed(db)
     finally:
         db.close()
+
+_seed()
