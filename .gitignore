@@ -5,6 +5,8 @@ backend/app/**/__pycache__/
 backend/*.pyc
 backend/uploads/
 backend/.env
+# But include frontend public images for Vercel
+!frontend/public/uploads/
 
 # Node
 chat-server/node_modules/
