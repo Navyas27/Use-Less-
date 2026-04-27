@@ -1,0 +1,29 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/app/**/__pycache__/
+backend/*.pyc
+backend/uploads/
+backend/.env
+
+# Node
+chat-server/node_modules/
+chat-server/.env
+frontend/node_modules/
+frontend/dist/
+
+# Database
+*.db
+*.sqlite
+
+# Large binaries / tunnel tools
+*.exe
+cf.exe
+cloudflared.exe
+
+# OS
+.DS_Store
+*.log
+
+# Gemini / AI artifacts
+.claude/
